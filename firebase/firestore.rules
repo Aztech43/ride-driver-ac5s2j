@@ -1,0 +1,171 @@
+rules_version = '2';
+// Deploy to Firebase: firebase deploy --only firestore:rules
+//
+// Pool-claim verification uses users/{uid}/DriverData/{uid}. New clients create
+// that path via DriverDataRecord.createDoc. Existing drivers whose document id
+// is auto-generated must copy/merge that doc to DriverData/{uid} before pool
+// claim updates succeed under these rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- Shared helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userRef() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function isOwnerUserId(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Unassigned pool order (driver can claim)
+    function isUnassignedActiveOrder() {
+      return (!('is_driver_assigned' in resource.data)
+          || resource.data.is_driver_assigned == false)
+        && resource.data.status == 'Active';
+    }
+
+    function isClaimingOrder() {
+      return request.resource.data.assigned_driver_id == userRef();
+    }
+
+    // Driver profile at users/{uid}/DriverData/{uid} (see DriverDataRecord.createDoc).
+    // Legacy docs under other ids cannot pool-claim until migrated to this path.
+    function currentUserDriverDataPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid)/DriverData/$(request.auth.uid);
+    }
+
+    function isVerifiedForPoolClaim() {
+      let p = currentUserDriverDataPath();
+      return exists(p)
+        && 'is_verified' in get(p).data
+        && get(p).data.is_verified == true;
+    }
+
+    // --- Users ---
+    match /users/{document} {
+      allow create: if isOwnerUserId(document);
+      // Authenticated users only (not public / anonymous reads)
+      allow read: if isSignedIn();
+      allow write: if isOwnerUserId(document);
+      allow delete: if false;
+    }
+
+    match /users/{parent}/Customers_Data/{document} {
+      allow create: if isOwnerUserId(parent);
+      allow read, write, delete: if isOwnerUserId(parent);
+    }
+
+    match /users/{parent}/FavoriteLocations/{document} {
+      allow create: if isOwnerUserId(parent);
+      allow read, write, delete: if isOwnerUserId(parent);
+    }
+
+    match /users/{parent}/BusinessData/{document} {
+      allow create: if isOwnerUserId(parent);
+      allow read, write, delete: if isOwnerUserId(parent);
+    }
+
+    match /users/{parent}/DriverData/{document} {
+      allow create: if isOwnerUserId(parent);
+      allow read, write, delete: if isOwnerUserId(parent);
+    }
+
+    match /users/{parent}/PaymentMethods/{document} {
+      allow create: if isOwnerUserId(parent);
+      allow read, write, delete: if isOwnerUserId(parent);
+    }
+
+    // --- Trucks: owned by driver_id (DocumentReference -> users/{uid}) ---
+    match /Trucks/{document} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.driver_id == userRef();
+      // Owner updates; legacy docs without driver_id may set it once to self
+      allow update: if isSignedIn()
+        && (
+          (
+            resource.data.driver_id == userRef()
+            && request.resource.data.driver_id == userRef()
+          )
+          || (
+            (!('driver_id' in resource.data) || resource.data.driver_id == null)
+            && request.resource.data.driver_id == userRef()
+          )
+        );
+      allow delete: if isSignedIn() && resource.data.driver_id == userRef();
+    }
+
+    // --- Orders: read pool + claim, or full update when assigned to you ---
+    match /Orders/{document} {
+      allow read: if isSignedIn();
+      // Customer / dispatcher apps in same project must be signed in to create
+      allow create: if isSignedIn();
+      allow update: if isSignedIn()
+        && (
+          resource.data.assigned_driver_id == userRef()
+          || (isUnassignedActiveOrder()
+              && isClaimingOrder()
+              && isVerifiedForPoolClaim())
+        );
+      allow delete: if false;
+    }
+
+    // --- Supporting collections: signed-in only, client writes off by default ---
+    match /AvailableDrivers/{document} {
+      allow create, read: if isSignedIn();
+      allow write, delete: if false;
+    }
+
+    match /Businesses/{document} {
+      allow create, read: if isSignedIn();
+      allow write, delete: if false;
+    }
+
+    match /Assignments/{document} {
+      allow create, read: if isSignedIn();
+      allow write, delete: if false;
+    }
+
+    match /Incidents/{document} {
+      allow create, read: if isSignedIn();
+      allow write, delete: if false;
+    }
+
+    match /Chats/{document} {
+      allow create, read: if isSignedIn();
+      allow write, delete: if false;
+    }
+
+    match /Chats/{parent}/ChatMessages/{document} {
+      allow create, read: if isSignedIn();
+      allow write, delete: if false;
+    }
+
+    match /{path=**}/ChatMessages/{document} {
+      allow read: if isSignedIn();
+    }
+
+    match /Folders/{document} {
+      allow create, read: if isSignedIn();
+      allow write, delete: if false;
+    }
+
+    match /Documents/{document} {
+      allow create, read: if isSignedIn();
+      allow write, delete: if false;
+    }
+
+    match /Documents/{parent}/documentImages/{document} {
+      allow create, read: if isSignedIn();
+      allow write, delete: if false;
+    }
+
+    match /{path=**}/documentImages/{document} {
+      allow read: if isSignedIn();
+    }
+  }
+}

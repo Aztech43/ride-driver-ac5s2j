@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "140735225773",
+    "project_id": "maps-tracking-fbnri9",
+    "storage_bucket": "maps-tracking-fbnri9.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:140735225773:android:0a16f32224371ca83f8b24",
+        "android_client_info": {
+          "package_name": "io.flutterflow.mapstracking"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDsV4clBuPzGQDXN6hHVkIhKj6VxNFbw2I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:140735225773:android:795b4d7d7c92d8443f8b24",
+        "android_client_info": {
+          "package_name": "io.flutterflow.ridedriver"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDsV4clBuPzGQDXN6hHVkIhKj6VxNFbw2I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

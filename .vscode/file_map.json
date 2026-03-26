@@ -1,0 +1,66 @@
+{
+  "get_road_route.dart": {
+    "old_identifier_name": "getRoadRoute",
+    "new_identifier_name": "getRoadRoute",
+    "type": "A",
+    "is_deleted": false,
+    "current_checksum": "5d55bf33894b1dd22df1cce4b699566cde11a0702326ae671a35b46ef6eaa984",
+    "original_checksum": "5d55bf33894b1dd22df1cce4b699566cde11a0702326ae671a35b46ef6eaa984"
+  },
+  "get_route_distance.dart": {
+    "old_identifier_name": "getRouteDistance",
+    "new_identifier_name": "getRouteDistance",
+    "type": "A",
+    "is_deleted": false,
+    "current_checksum": "469a0b58cf3a29a4d6585f623c6a4dbdad402a2df86e8a471c3c2d3fdea9a02b",
+    "original_checksum": "469a0b58cf3a29a4d6585f623c6a4dbdad402a2df86e8a471c3c2d3fdea9a02b"
+  },
+  "user_location_details.dart": {
+    "old_identifier_name": "UserLocationDetails",
+    "new_identifier_name": "UserLocationDetails",
+    "type": "W",
+    "is_deleted": false,
+    "current_checksum": "6ae6ede5e84b5feec16f0eb9a400e57be74f4af307d8e78f06ed163acb4db310",
+    "original_checksum": "6ae6ede5e84b5feec16f0eb9a400e57be74f4af307d8e78f06ed163acb4db310"
+  },
+  "route_view_live_multi.dart": {
+    "old_identifier_name": "RouteViewLiveMulti",
+    "new_identifier_name": "RouteViewLiveMulti",
+    "type": "W",
+    "is_deleted": false,
+    "current_checksum": "ccabfc8426827de7e48bf8f92f4849636c9f00979ce9d931996a5c1fd8855c0c",
+    "original_checksum": "ccabfc8426827de7e48bf8f92f4849636c9f00979ce9d931996a5c1fd8855c0c"
+  },
+  "driver_nav_map.dart": {
+    "old_identifier_name": "DriverNavMap",
+    "new_identifier_name": "DriverNavMap",
+    "type": "W",
+    "is_deleted": false,
+    "current_checksum": "0317718478d3843913cb1d7a6e4dab3409923edfc90dc65c7a96aba4f25073b2",
+    "original_checksum": "0317718478d3843913cb1d7a6e4dab3409923edfc90dc65c7a96aba4f25073b2"
+  },
+  "custom_progress_indicator.dart": {
+    "old_identifier_name": "CustomProgressIndicator",
+    "new_identifier_name": "CustomProgressIndicator",
+    "type": "W",
+    "is_deleted": false,
+    "current_checksum": "2d593f63cf8fcb90765e59196a8cdb08419798f969cacba99fc7b7a9480d8109",
+    "original_checksum": "2d593f63cf8fcb90765e59196a8cdb08419798f969cacba99fc7b7a9480d8109"
+  },
+  "custom_functions.dart": {
+    "old_identifier_name": "CustomFunctions",
+    "new_identifier_name": "CustomFunctions",
+    "type": "F",
+    "is_deleted": false,
+    "current_checksum": "c58cf80518c3c1a31b51800c8d7550bdce2b3b26c1ace038c672bcb5adc70872",
+    "original_checksum": "c58cf80518c3c1a31b51800c8d7550bdce2b3b26c1ace038c672bcb5adc70872"
+  },
+  "pubspec.yaml": {
+    "old_identifier_name": "pubspec.yaml",
+    "new_identifier_name": "pubspec.yaml",
+    "type": "D",
+    "is_deleted": false,
+    "current_checksum": "fd010ff3971f4be3f36bb5058440a20f3cd57b477331278079a1d23ce2a0c170",
+    "original_checksum": "fd010ff3971f4be3f36bb5058440a20f3cd57b477331278079a1d23ce2a0c170"
+  }
+}
